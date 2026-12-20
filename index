@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Hayyun & Lilis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #070709;
+            --surface-dark: #111116;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --blue-kajang: #3b82f6;
+            --blue-deep: #1e3a8a;
+            --text-cream: #f4f1ea;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-cream);
+            text-align: center;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+
+        /* Ornamen Bunga Biru & Garis Emas */
+        .blue-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px auto;
+            max-width: 240px;
+        }
+        .blue-divider::before, .blue-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--blue-kajang), transparent);
+        }
+        .flower-icon { width: 26px; height: 26px; fill: var(--blue-kajang); filter: drop-shadow(0 0 6px rgba(59,130,246,0.5)); }
+
+        /* Cover Depan */
+        #cover {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            z-index: 999;
+            overflow: hidden;
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+        }
+        #cover::before {
+            content: "";
+            position: absolute;
+            inset: -20px;
+            background: url('cover-berdua.jpg') center/cover no-repeat;
+            filter: blur(4px) brightness(0.35) contrast(1.05);
+            z-index: -2;
+        }
+        #cover::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(30, 58, 138, 0.25) 0%, rgba(7, 7, 9, 0.92) 75%);
+            z-index: -1;
+        }
+        #cover.hide {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .cover-frame {
+            border: 1px solid rgba(212, 175, 55, 0.7);
+            box-shadow: 0 0 30px rgba(30, 58, 138, 0.25), inset 0 0 20px rgba(212, 175, 55, 0.1);
+            border-radius: 20px;
+            padding: 36px 24px;
+            max-width: 400px;
+            width: 100%;
+            background: rgba(7, 7, 9, 0.55);
+            backdrop-filter: blur(3px);
+        }
+        .couple-title {
+            font-size: 3.1rem;
+            color: var(--gold-light);
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 8px 0;
+        }
+        .guest-box {
+            margin: 22px 0 18px;
+            padding: 14px 18px;
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            border-radius: 12px;
+            background: rgba(17, 17, 22, 0.65);
+        }
+        #nama-tamu {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gold-light);
+            margin-top: 4px;
+        }
+
+        /* Tombol Emas */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #f3e5ab, #d4af37, #9a7416);
+            color: #070709;
+            padding: 11px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+            margin-top: 12px;
+            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25);
+            transition: transform 0.2s;
+        }
+        .btn:hover { transform: scale(1.04); }
+
+        /* Section dengan Background Foto AI Samar */
+        .bg-section {
+            position: relative;
+            overflow: hidden;
+            padding: 58px 20px;
+        }
+        .bg-section::before {
+            content: "";
+            position: absolute;
+            inset: -15px;
+            background-size: cover;
+            background-position: center;
+            filter: blur(6px) brightness(0.22) saturate(0.75);
+            z-index: -2;
+        }
+        .bg-section::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #070709 0%, rgba(15, 23, 42, 0.35) 50%, #070709 100%);
+            z-index: -1;
+        }
+        .bg-1::before { background-image: url('bg-ai-1.jpg'); }
+        .bg-2::before { background-image: url('bg-ai-2.jpg'); }
+        .bg-3::before { background-image: url('bg-ai-3.jpg'); }
+
+        main { max-width: 560px; margin: 0 auto; }
+        section { padding: 52px 20px; position: relative; }
+        .section-title { font-size: 2.4rem; color: var(--gold-light); margin-bottom: 6px; }
+        .gold-text { color: var(--gold); }
+        .blue-text { color: #60a5fa; }
+
+        .card {
+            background: linear-gradient(160deg, rgba(20, 20, 28, 0.78), rgba(7, 7, 9, 0.88));
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 18px;
+            padding: 28px 20px;
+            margin: 18px 0;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.6), inset 0 0 18px rgba(30, 58, 138, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background Foto AI khusus di dalam Kartu Mempelai Pria & Wanita */
+        .card-bg::before {
+            content: "";
+            position: absolute;
+            inset: -12px;
+            background-size: cover;
+            background-position: center;
+            filter: blur(5px) brightness(0.24) saturate(0.7);
+            z-index: 0;
+        }
+        .card-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(15, 23, 42, 0.45) 0%, rgba(7, 7, 9, 0.85) 100%);
+            z-index: 0;
+        }
+        .card-bg > * {
+            position: relative;
+            z-index: 1;
+        }
+        .card-bg-pria::before { background-image: url('bg-ai-pria.jpg'); }
+        .card-bg-wanita::before { background-image: url('bg-ai-wanita.jpg'); }
+
+        /* Bingkai Foto Mempelai */
+        .portrait-wrap {
+            width: 160px;
+            height: 200px;
+            margin: 0 auto 16px;
+            padding: 5px;
+            border-radius: 90px 90px 18px 18px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 18px rgba(59, 130, 246, 0.25);
+            background: #070709;
+        }
+        .portrait-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 85px 85px 14px 14px;
+            filter: contrast(0.95) saturate(0.88) brightness(0.94);
+        }
+        .mempelai-nama { font-size: 1.85rem; color: var(--gold-light); font-weight: 700; line-height: 1.2; }
+        .mempelai-panggilan { font-size: 0.88rem; color: #60a5fa; letter-spacing: 2px; margin: 4px 0 10px; text-transform: uppercase; }
+        .ortu-text { font-size: 0.85rem; color: #d6d3d1; }
+
+        /* Hitung Mundur */
+        .countdown { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
+        .countdown div {
+            background: rgba(17, 17, 22, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-bottom: 2px solid var(--blue-kajang);
+            border-radius: 12px;
+            padding: 10px 12px;
+            min-width: 66px;
+        }
+        .countdown span { display: block; font-size: 1.5rem; font-weight: 600; color: var(--gold-light); }
+        .countdown small { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; color: #cbd5e1; }
+
+        /* Galeri Slideshow Otomatis ke Kiri (Infinite Marquee) */
+        .slideshow-wrapper {
+            overflow: hidden;
+            width: 100%;
+            margin-top: 22px;
+            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        }
+        .slideshow-track {
+            display: flex;
+            gap: 14px;
+            width: max-content;
+            animation: slideLeft 22s linear infinite;
+        }
+        .slideshow-track:hover { animation-play-state: paused; }
+        .slide-item {
+            width: 170px;
+            height: 230px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            position: relative;
+            flex-shrink: 0;
+        }
+        .slide-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(0.92) saturate(0.82) brightness(0.88);
+        }
+        .slide-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 0 28px rgba(7, 7, 9, 0.8);
+            pointer-events: none;
+        }
+        @keyframes slideLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .rek-number { font-size: 1.35rem; letter-spacing: 2px; font-weight: 600; color: var(--gold-light); margin: 8px 0; }
+
+        /* Tombol Musik */
+        #music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f3e5ab, #d4af37);
+            color: #070709;
+            border: 2px solid var(--blue-kajang);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+            z-index: 900;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.7);
+        }
+        footer { padding: 40px 24px 64px; font-size: 0.82rem; color: #a8a29e; }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Latar -->
+    <audio id="bg-music" loop preload="auto" playsinline>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-btn" onclick="toggleMusic()" aria-label="Putar/Jeda Musik">♫</button>
+
+    <!-- COVER DEPAN -->
+    <div id="cover">
+        <div class="cover-frame">
+            <p style="letter-spacing: 3px; font-size: 0.72rem;" class="blue-text">THE WEDDING OF</p>
+            <h1 class="couple-title">Hayyun &amp; Lilis</h1>
+            <div class="blue-divider">
+                <svg class="flower-icon" viewBox="0 0 64 64"><path d="M32 8c-4 9-11 16-11 26 0 6 5 11 11 11s11-5 11-11C43 24 36 17 32 8zm-10 28C12 32 5 38 4 46c8-1 15 1 21-4-2-2-3-4-3-6zm20 0c0 2-1 4-3 6 6 5 13 3 21 4-1-8-8-14-18-10z"/></svg>
+            </div>
+            <p style="font-size: 0.82rem;">Minggu, 27 Desember 2026</p>
+
+            <div class="guest-box">
+                <p style="font-size: 0.75rem; color: #cbd5e1;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+                <div id="nama-tamu">Tamu Undangan</div>
+            </div>
+
+            <button class="btn" onclick="bukaUndangan()">Buka Undangan</button>
+        </div>
+    </div>
+
+    <!-- ISI UTAMA -->
+    <main>
+        <!-- Pembuka dengan Background Foto AI 1 -->
+        <section class="bg-section bg-1">
+            <p style="font-size: 0.78rem; letter-spacing: 3px;" class="blue-text">WALIMATUL 'URS</p>
+            <h1 class="couple-title">Hayyun &amp; Lilis</h1>
+            <div class="blue-divider">
+                <svg class="flower-icon" viewBox="0 0 64 64"><path d="M32 8c-4 9-11 16-11 26 0 6 5 11 11 11s11-5 11-11C43 24 36 17 32 8zm-10 28C12 32 5 38 4 46c8-1 15 1 21-4-2-2-3-4-3-6zm20 0c0 2-1 4-3 6 6 5 13 3 21 4-1-8-8-14-18-10z"/></svg>
+            </div>
+            <p style="font-size: 0.88rem; font-style: italic; padding: 0 8px;">
+                "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya."
+            </p>
+            <p class="gold-text" style="margin-top: 8px; font-size: 0.82rem;">— QS. Ar-Rum: 21</p>
+
+            <div class="countdown">
+                <div><span id="hari">00</span><small>Hari</small></div>
+                <div><span id="jam">00</span><small>Jam</small></div>
+                <div><span id="menit">00</span><small>Menit</small></div>
+                <div><span id="detik">00</span><small>Detik</small></div>
+            </div>
+        </section>
+
+        <!-- Mempelai dengan Background AI Khusus Pria & Wanita -->
+        <section>
+            <h2 class="section-title">Mempelai</h2>
+            <p style="font-size: 0.82rem; margin-bottom: 18px; color: #cbd5e1;">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami:</p>
+
+            <div class="card card-bg card-bg-pria">
+                <div class="portrait-wrap">
+                    <img src="mempelai-pria.jpg" alt="Nurhayyun Dahri">
+                </div>
+                <h3 class="mempelai-nama">Nurhayyun Dahri, S.Pd</h3>
+                <p class="mempelai-panggilan">(Hayyun)</p>
+                <p class="ortu-text">
+                    Putra sulung dari:<br>
+                    <strong>Bapak Muh. Dahri</strong> &amp; <strong>Ibu Alm. Ruhaena</strong>
+                </p>
+            </div>
+
+            <div class="serif gold-text" style="font-size: 2.5rem; line-height: 1;">&amp;</div>
+
+            <div class="card card-bg card-bg-wanita">
+                <div class="portrait-wrap">
+                    <img src="mempelai-wanita.jpg" alt="Lilis Andriani">
+                </div>
+                <h3 class="mempelai-nama">Lilis Andriani, S.Pi</h3>
+                <p class="mempelai-panggilan">(Lilis)</p>
+                <p class="ortu-text">
+                    Anak ketiga dari:<br>
+                    <strong>Bapak Muh. Tahir</strong> &amp; <strong>Ibu Suriati</strong>
+                </p>
+            </div>
+        </section>
+
+        <!-- Rangkaian Acara dengan Background Foto AI 2 -->
+        <section class="bg-section bg-2">
+            <h2 class="section-title">Rangkaian Acara</h2>
+            <div class="blue-divider">
+                <svg class="flower-icon" viewBox="0 0 64 64"><path d="M32 8c-4 9-11 16-11 26 0 6 5 11 11 11s11-5 11-11C43 24 36 17 32 8zm-10 28C12 32 5 38 4 46c8-1 15 1 21-4-2-2-3-4-3-6zm20 0c0 2-1 4-3 6 6 5 13 3 21 4-1-8-8-14-18-10z"/></svg>
+            </div>
+
+            <div class="card">
+                <h3 class="gold-text serif" style="font-size: 1.9rem;">Akad Nikah</h3>
+                <p style="margin: 10px 0;">
+                    <strong>Minggu, 27 Desember 2026</strong><br>
+                    Pukul 10.00 WITA – Selesai
+                </p>
+                <p style="font-size: 0.85rem; color: #d6d3d1;">
+                    Jln. Poros Salassae, Bolongnge, Desa Salassae,<br>Kec. Bulukumpa, Kab. Bulukumba
+                </p>
+                <a href="https://goo.gl/maps/ugpw1StSLWZpPraB9" target="_blank" class="btn">Buka Lokasi Akad</a>
+            </div>
+
+            <div class="card">
+                <h3 class="gold-text serif" style="font-size: 1.9rem;">Resepsi Pernikahan</h3>
+                <p style="margin: 10px 0;">
+                    <strong>Minggu, 27 Desember 2026</strong><br>
+                    Pukul 10.00 WITA – Selesai
+                </p>
+                <p style="font-size: 0.85rem; color: #d6d3d1;">
+                    Jln. Poros Salassae, Bontotangnga, Desa Salassae,<br>Kec. Bulukumpa, Kab. Bulukumba
+                </p>
+                <a href="https://goo.gl/maps/PYQBw6QfEkKwq6j48" target="_blank" class="btn">Buka Lokasi Resepsi</a>
+            </div>
+        </section>
+
+        <!-- Galeri Slideshow Otomatis ke Kiri -->
+        <section>
+            <h2 class="section-title">Galeri Bahagia</h2>
+            <p style="font-size: 0.78rem; color: #94a3b8;">Geser otomatis — sentuh foto untuk menjeda</p>
+            <div class="slideshow-wrapper">
+                <div class="slideshow-track">
+                    <!-- Set 1 -->
+                    <div class="slide-item"><img src="galeri-berdua-1.jpg" alt="Hayyun dan Lilis 1"></div>
+                    <div class="slide-item"><img src="galeri-berdua-2.jpg" alt="Hayyun dan Lilis 2"></div>
+                    <div class="slide-item"><img src="galeri-pria-1.jpg" alt="Hayyun"></div>
+                    <div class="slide-item"><img src="galeri-wanita-1.jpg" alt="Lilis"></div>
+                    <!-- Duplikat untuk loop mulus tanpa putus -->
+                    <div class="slide-item"><img src="galeri-berdua-1.jpg" alt="Hayyun dan Lilis 1"></div>
+                    <div class="slide-item"><img src="galeri-berdua-2.jpg" alt="Hayyun dan Lilis 2"></div>
+                    <div class="slide-item"><img src="galeri-pria-1.jpg" alt="Hayyun"></div>
+                    <div class="slide-item"><img src="galeri-wanita-1.jpg" alt="Lilis"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Amplop Digital dengan Background Foto AI 3 -->
+        <section class="bg-section bg-3">
+            <h2 class="section-title">Amplop Digital</h2>
+            <p style="font-size: 0.85rem; padding: 0 10px;">
+                Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya secara digital:
+            </p>
+
+            <div class="card">
+                <p class="blue-text" style="font-weight: 600; letter-spacing: 1px;">BANK BSI</p>
+                <p class="rek-number" id="rek1">7313878974</p>
+                <p style="font-size: 0.85rem;">a.n. Nurhayyun Dahri</p>
+                <button class="btn" onclick="salinRek('rek1')">Salin No. Rekening</button>
+            </div>
+
+            <div class="card">
+                <p class="blue-text" style="font-weight: 600; letter-spacing: 1px;">BANK BSI</p>
+                <p class="rek-number" id="rek2">7316702109</p>
+                <p style="font-size: 0.85rem;">a.n. Lilis Andriani</p>
+                <button class="btn" onclick="salinRek('rek2')">Salin No. Rekening</button>
+            </div>
+        </section>
+
+        <footer>
+            <div class="blue-divider">
+                <svg class="flower-icon" viewBox="0 0 64 64"><path d="M32 8c-4 9-11 16-11 26 0 6 5 11 11 11s11-5 11-11C43 24 36 17 32 8zm-10 28C12 32 5 38 4 46c8-1 15 1 21-4-2-2-3-4-3-6zm20 0c0 2-1 4-3 6 6 5 13 3 21 4-1-8-8-14-18-10z"/></svg>
+            </div>
+            <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+            <p class="serif gold-text" style="font-size: 1.6rem; margin-top: 14px;">Hayyun &amp; Lilis</p>
+        </footer>
+    </main>
+
+    <script>
+        // 1. Ambil nama tamu dari URL (?to=Yuyun+dan+Pasangan)
+        const urlParams = new URLSearchParams(window.location.search);
+        const tamu = urlParams.get('to');
+        if (tamu) {
+            document.getElementById('nama-tamu').textContent = decodeURIComponent(tamu.replace(/\+/g, ' '));
+        }
+
+        // 2. Sistem Auto-Play Musik dengan Fallback Sentuhan
+        const audio = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        let musicStarted = false;
+
+        function playAudioSafely() {
+            if (musicStarted) return;
+            audio.volume = 0.8;
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    musicStarted = true;
+                    musicBtn.textContent = '♫';
+                }).catch(() => {});
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', playAudioSafely);
+        document.addEventListener('touchstart', playAudioSafely, { once: true });
+        document.addEventListener('click', playAudioSafely, { once: true });
+
+        function bukaUndangan() {
+            document.getElementById('cover').classList.add('hide');
+            musicBtn.style.display = 'block';
+            audio.play().then(() => {
+                musicStarted = true;
+                musicBtn.textContent = '♫';
+            }).catch(() => {
+                musicBtn.textContent = '✕';
+            });
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicBtn.textContent = '♫';
+            } else {
+                audio.pause();
+                musicBtn.textContent = '✕';
+            }
+        }
+
+        // 3. Countdown Timer
+        const targetDate = new Date("December 27, 2026 10:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            if (diff > 0) {
+                document.getElementById('hari').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('jam').textContent = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('menit').textContent = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('detik').textContent = Math.floor((diff % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+
+        // 4. Salin Nomor Rekening
+        function salinRek(id) {
+            const norek = document.getElementById(id).textContent;
+            navigator.clipboard.writeText(norek);
+            alert('Nomor rekening berhasil disalin: ' + norek);
+        }
+    </script>
+</body>
+</html>
